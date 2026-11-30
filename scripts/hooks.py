@@ -17,7 +17,8 @@ METERS = HOME / '.local/bin/meters'
 FILES = [  # file, plan, {event: action}
     (HOME / '.claude/settings.json', 'claude', {'UserPromptSubmit': 'start', 'Stop': 'stop', 'SessionEnd': 'stop'}),
     (HOME / '.claude-glm/home/settings.json', 'zai', {'UserPromptSubmit': 'start', 'Stop': 'stop', 'SessionEnd': 'stop'}),
-    (HOME / '.codex/hooks.json', 'codex', {'UserPromptSubmit': 'start', 'Stop': 'stop'}),
+    # codex also fires Interrupt, so an interrupted turn clears at once
+    (HOME / '.codex/hooks.json', 'codex', {'UserPromptSubmit': 'start', 'Stop': 'stop', 'Interrupt': 'stop', 'SessionEnd': 'stop'}),
 ]
 
 
