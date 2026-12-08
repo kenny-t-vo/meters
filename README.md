@@ -67,7 +67,7 @@ meters --live          # read now instead of from the 2-minute cache
 
 - Start the app with `open` or the install script. Started from a terminal inside another app, macOS 26 can file the menu bar item under that app and hide it.
 - New menu bar items land at the far left, where menu bar managers such as Hidden Bar hide them, so Meters places itself 430 pt from the right edge on first launch. ⌘-drag it anywhere.
-- Meters never refreshes Claude's token, because a refresh would sign the Claude CLI out. If the Claude row says the sign-in expired, run `claude auth login`.
+- Meters never refreshes Claude's token, because a refresh would sign the Claude CLI out. If the Claude row says the sign-in expired or ended, run `claude auth login`.
 - Anthropic's usage endpoint rate-limits frequent reads. After a 429, every Meters process waits for the server's Retry-After, or 5 minutes.
 - Every endpoint and file Meters reads is undocumented and can change without notice.
 - The app is built and ad-hoc signed on your Mac, not notarized.

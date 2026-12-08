@@ -137,9 +137,12 @@ private actor ClaudeState {
             throw PlanError.notSignedIn("Claude Code")
         }
         let login = try jsonObject(Data(credentials.utf8))
-        guard let oauth = login["claudeAiOauth"] as? [String: Any],
-              let token = oauth["accessToken"] as? String, !token.isEmpty,
-              let expiration = epochDate(oauth["expiresAt"], scale: 1000) else {
+        // an ended sign-in leaves accessToken and refreshToken empty, expiresAt 0 and loginEnded "time_limit"
+        guard let oauth = login["claudeAiOauth"] as? [String: Any], oauth["loginEnded"] == nil,
+              let token = oauth["accessToken"] as? String, !token.isEmpty else {
+            throw PlanError.signInEnded
+        }
+        guard let expiration = epochDate(oauth["expiresAt"], scale: 1000) else {
             throw PlanError.failed("Invalid Claude credentials")
         }
         guard expiration.timeIntervalSince(reader.now()) > 60 else { throw PlanError.signInExpired }

@@ -126,6 +126,19 @@ private func cedarData(_ body: [String: Any], _ inventory: [String: Any], _ gran
     }
 }
 
+@Test func claudeEndedSignIn() async throws {
+    let state = try TestState()
+    defer { state.remove() }
+    let ended = #"{"mcpOAuth":{},"claudeAiOauth":{"accessToken":"","refreshToken":"","expiresAt":0,"loginEnded":"time_limit"}}"#
+    for credentials in [ended, #"{"mcpOAuth":{}}"#] {
+        let reader = ClaudeReader(keychain: { _, _ in credentials }, fetch: { _, _ in
+            Issue.record("An ended sign-in must not send a request")
+            throw PlanError.failed("Unexpected request")
+        }, now: { now }, stateDirectory: state.directory)
+        await #expect(throws: PlanError.signInEnded) { try await reader.read() }
+    }
+}
+
 @Test func claudeRateLimitBlocksSubsequentReads() async throws {
     let state = try TestState()
     defer { state.remove() }

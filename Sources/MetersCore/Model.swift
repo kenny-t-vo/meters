@@ -72,12 +72,15 @@ public enum PlanError: Error, Sendable, Equatable, LocalizedError {
     case notSignedIn(String)
     /// Claude's access token is past expiresAt; the Claude CLI renews it when it next runs, until its sign-in itself ends
     case signInExpired
+    /// the Claude CLI's sign-in has ended: the Keychain item has no claudeAiOauth or empty tokens with loginEnded
+    case signInEnded
     case failed(String)
 
     public var errorDescription: String? {
         switch self {
         case .notSignedIn(let what): "Not signed in (\(what))"
         case .signInExpired: "Sign-in expired; run claude auth login if it lasts"
+        case .signInEnded: "Sign-in ended; run claude auth login"
         case .failed(let why): why
         }
     }
